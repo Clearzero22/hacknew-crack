@@ -6,7 +6,7 @@ import time
 import csv
 import os
 
-def scrape_hacker_news_page(page=1):
+def scrape_hacker_news_page(page=10):
     """
     从 Hacker News 指定页面抓取新闻数据。
     """
@@ -109,7 +109,7 @@ def scrape_hacker_news_page(page=1):
     
     return stories
 
-def scrape_hacker_news_multi_pages(max_pages=3):
+def scrape_hacker_news_multi_pages(max_pages=10):
     """
     抓取 Hacker News 多页数据。
     """
@@ -162,7 +162,7 @@ def save_to_csv(stories, filename='hacker_news_data.csv'):
 # --- 主程序 ---
 if __name__ == "__main__":
     print("正在抓取 Hacker News 多页数据...")
-    news_stories = scrape_hacker_news_multi_pages(max_pages=3)
+    news_stories = scrape_hacker_news_multi_pages(max_pages=10)
     
     if news_stories:
         print(f"成功抓取 {len(news_stories)} 条新闻。")
